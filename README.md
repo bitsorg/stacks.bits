@@ -36,7 +36,7 @@ bits enter ROOT/latest                      # shell with ROOT loaded; `exit` to 
 
 `bits use build` records the options once for this directory (an explicit flag still wins); the architecture becomes `x86_64-el9-gcc14-opt`. `--docker` builds in the platform's builder image; on a machine of the same platform `bits enter` then works here. Without it, bits builds with this machine's compilers and system packages, and reuses nothing the CI built. Check the machine with `bits doctor`. `bits build externals` builds every external (libraries, tools, Python, ML, ROOT, Geant4) and `bits build generators` the MC generators; `bits q` lists the built modules. To build elsewhere, `export BITS_WORK_DIR=/path/to/sw`.
 
-This README describes the `LCG_110` branch. For a direct build clone that branch (`-b LCG_110`), the one matching `--set release`; the published `main` may lag behind it.
+This README describes the `main` branch, which is where `stacks.bits` is developed; `stacks_branch` defaults to it. A release is a branch of `lcg.bits`, not of this repository.
 
 `bits` clones the `lcg.bits` branch named by the release (`LCG_110` here) into the work directory on first use. Any package of `lcg.bits` can be built the same way by its `package:` name. If the work directory holds several architectures, pass `-a <arch>` to `bits q`/`bits enter`. See [Managing Environments](https://github.com/bitsorg/bits/blob/main/docs/USERGUIDE.md#6-managing-environments) for `bits load` and `bits setenv`.
 
@@ -68,9 +68,10 @@ The base sets no `-std`: the compiler profile owns the C++ standard, and `dbg`, 
 
 ### Choosing a release
 
-One value, `release`, names both the `lcg.bits` branch to build against (`overrides: lcg.bits: tag: "%(release)s"` in `defaults-release.sh`) and the `{release}` level of the CVMFS path. `bits` resolves it, highest precedence first:
+`release` names the `{release}` level of the CVMFS path — where a build is published — and nothing else. The `lcg.bits` branch to build against is `lcg_branch` (`overrides: lcg.bits: tag: "%(lcg_branch)s"` in `defaults-release.sh`), which defaults to `release`'s value, so one `--set release=LCG_110` still moves both. `bits` resolves `release`, highest precedence first:
 
 1. `--set release=LCG_110` on the command line, or an explicit `release:` in a chosen profile;
+   `--set lcg_branch=<branch>` then moves only the recipe pool, and `--set stacks_branch=<branch>` only this repository's policy layer. All three are `export: false`, so setting them adds nothing to the build environment; `release` is then hash-neutral (bar `lcg-view`, whose `version_from: release` makes the release its version), while `lcg_branch` and `stacks_branch` still move hashes through the text each selects;
 2. the branch of this checkout, with a trailing `-patches` stripped (`LCG_110-patches` gives `LCG_110`);
 3. `main`: build `lcg.bits` `main` and publish with no release level in the path.
 
@@ -113,7 +114,7 @@ Packages listed under `package_family: MCGenerators` (pythia8, sherpa, herwig3, 
 
 ### Building a community on this base
 
-A community overlay is a `defaults-<group>.sh` that `requires: stacks.bits`, overrides the `lcg.bits` and `stacks.bits` tags with `%(release)s`, and sets its own `system:` prefix and templates. It must not set `env:` or `package_family`, which are hashed, if its packages are to be reused across groups. Examples: [key4hep.bits](https://github.com/bitsorg/key4hep.bits), [ship.bits](https://github.com/bitsorg/ship.bits), [lhcb.bits](https://github.com/bitsorg/lhcb.bits), [atlas.bits](https://github.com/bitsorg/atlas.bits); [testbed.bits](https://github.com/bitsorg/testbed.bits) reruns a group's build against test services. `lhcb.bits` takes the `lcg.bits` tag from `lcg_branch`, which defaults to the release, so `--set lcg_branch=<branch>` selects only the `lcg.bits` branch. Those overlays select the release the same way (`--set release=LCG_110`), so the release must also exist as a `stacks.bits` branch (`main`, `LCG_110`, `LCG_110b`).
+A community overlay is a `defaults-<group>.sh` that `requires: stacks.bits`, overrides the `lcg.bits` tag with `%(lcg_branch)s` and the `stacks.bits` tag with `%(stacks_branch)s`, and sets its own `system:` prefix and templates. It must not set `env:` or `package_family`, which are hashed, if its packages are to be reused across groups. Examples: [key4hep.bits](https://github.com/bitsorg/key4hep.bits), [ship.bits](https://github.com/bitsorg/ship.bits), [lhcb.bits](https://github.com/bitsorg/lhcb.bits), [atlas.bits](https://github.com/bitsorg/atlas.bits); [testbed.bits](https://github.com/bitsorg/testbed.bits) reruns a group's build against test services. Each overlay declares `release`, `lcg_branch` and `stacks_branch` itself as well: the provider overrides are expanded on the first defaults pass, before this repository is on `BITS_PATH`. Those overlays select the release the same way (`--set release=LCG_110`); it needs no branch of that name here, since `stacks_branch` stays on `main`.
 
 ### Licences and publishing
 
