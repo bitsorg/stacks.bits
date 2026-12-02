@@ -16,9 +16,6 @@ overrides:
   ROOT:                                # lcgcmake: LCG_AA_project(ROOT 6.40.00)
     version: "v6.40.00"
     tag: "v6-40-00"
-  java:                                # lcgcmake: java 17.0.19p10
-    version: "17.0.19p10"
-    tag: "17.0.19p10"
 
 disable:
   # GENIE needs ROOT's removed TPythia6/TMCParticle classes (gone after ROOT
