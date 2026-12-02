@@ -19,24 +19,40 @@ env:
   ENABLE_IPO: 'OFF'
 
 variables:
-  # THE release label — single source of truth for BOTH the lcg.bits recipe branch
-  # (the override below feeds it as %(release)s) and the CVMFS {release} path slot.
-  # `main` is the trunk sentinel: `bits` resolves the effective release as
-  #   explicit non-trunk release: (--set release=LCG_NNN) -> working-dir branch -> main
-  # so this default reproduces the old behaviour — build lcg.bits `main`, and,
-  # because a `main` release collapses the {release}/ segment out, publish with no
-  # release level in the path. Check out a recipe branch and the build tracks the
-  # matching lcg.bits branch and publishes under /releases/<branch>/…; set an
-  # explicit release (--set release=LCG_NNN or a tag) to name a dedicated one. The value that is
-  # in effect must exist as an lcg.bits branch — that is the recipe pool.
-  release: main
+  # WHERE a build is published: the CVMFS {release} path segment. `main` is the
+  # trunk sentinel — bits resolves the effective value as
+  #   explicit non-trunk release (--set release=LCG_NNN) -> working-dir branch -> main
+  # and a `main` release collapses the {release}/ segment out of the path, so the
+  # default publishes with no release level, as before. export: false keeps a
+  # --set of it out of env, and so out of every hash (bar lcg-view, whose
+  # version_from: release makes the release its version): where a build goes
+  # must not change what is built.
+  release:
+    value: main
+    export: false
+  # WHAT is built: lcg.bits' branch, the recipe pool — the release's value unless
+  # set (--set lcg_branch=dev, or a PR's branch). Also export: false, but this one
+  # does move hashes, through the recipe text it selects. Its value stays the
+  # literal "%(release)s" in the variables map; only tag:/version: re-expand it.
+  lcg_branch:
+    value: "%(release)s"
+    export: false
+  # stacks.bits' branch: the policy layer (build env, package_family,
+  # append_arch). Trunk by default and deliberately NOT the release's — the
+  # policy applies to older recipe branches, so a release needs no branch of its
+  # own here. The community overlays are the consumers; this file has no
+  # stacks.bits override of its own. Moves hashes too: it selects the env: and
+  # package_family below.
+  stacks_branch:
+    value: main
+    export: false
 
 requires:
   - lcg.bits
 
 overrides:
   lcg.bits:
-    tag: "%(release)s"
+    tag: "%(lcg_branch)s"
 
 # Package families — the {family} path segment (…/releases/<release>/<family>/<pkg>/…).
 # `bits` assigns each package a family via fnmatch on these lists (first match wins;

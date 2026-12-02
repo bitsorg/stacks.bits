@@ -1,9 +1,9 @@
 package: defaults-dev3
 version: v1
 # The "dev3" nightly stream (mirrors lcgcmake heptools-dev3). It does NOT change
-# `release`: the recipes come from whatever lcg.bits branch `release` selects
-# (e.g. --set release=LCG_110), and only the packages below follow the head of
-# their development branch. Its views go to nightlies/dev3/{day}/ and
+# `lcg_branch`: the recipes come from whatever lcg.bits branch it selects
+# (--set lcg_branch=LCG_110; it defaults to `release`), and only the packages
+# below follow the head of their development branch. Its views go to nightlies/dev3/{day}/ and
 # views/dev3/{day}/ so dev3 and dev4 never collide; {day} is filled by bits
 # (UTC weekday, or --day). system: is not hashed. The C++ standard/toolchain
 # come from the compiler axis (defaults-gccNN / defaults-clang).

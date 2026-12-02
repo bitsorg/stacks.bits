@@ -1,9 +1,9 @@
 package: defaults-dev4
 version: v1
 # The "dev4" nightly stream (mirrors lcgcmake heptools-dev4). It does NOT change
-# `release`: the recipes come from whatever lcg.bits branch `release` selects
-# (e.g. --set release=LCG_110), and only the packages below are pinned to fixed
-# tags. Its views go to nightlies/dev4/{day}/ and views/dev4/{day}/; {day} is
+# `lcg_branch`: the recipes come from whatever lcg.bits branch it selects
+# (--set lcg_branch=LCG_110; it defaults to `release`), and only the packages
+# below are pinned to fixed tags. Its views go to nightlies/dev4/{day}/ and views/dev4/{day}/; {day} is
 # filled by bits (UTC weekday, or --day). system: is not hashed. Build flags are
 # inherited from defaults-release; the C++ standard comes from the compiler axis.
 system:
