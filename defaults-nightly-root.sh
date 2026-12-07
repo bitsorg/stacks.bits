@@ -15,6 +15,7 @@ system:
   nightly:
     packages: [ROOT]
     path: "{prefix}/{arch}/Packages/{pkg}/{version}-{release}-{day}"
+    expire_after: 8d  # its builds leave the store a day after the slot is reused
 
 overrides:
   ROOT:
