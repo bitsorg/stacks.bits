@@ -25,14 +25,17 @@ overrides:
     source: "https://gitlab.cern.ch/hepmc/HepMC3.git"
     version: "%(tag_basename)s"
     tag: "master"
+    sources: []
   DD4hep:                              # lcgcmake: DD4hep master (GIT DD4hep.git)
     source: "https://github.com/AIDASoft/DD4hep.git"
     version: "%(tag_basename)s"
     tag: "master"
+    sources: []
   Gaudi:                               # lcgcmake: Gaudi master (GIT Gaudi.git)
     source: "https://gitlab.cern.ch/gaudi/Gaudi.git"
     version: "%(tag_basename)s"
     tag: "master"
+    sources: []
 
 disable:
   # Same removals as dev4 — dev3 tracks ROOT HEAD (even newer than dev4's 6.42),
