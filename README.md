@@ -48,7 +48,7 @@ Profiles are combined with `::`. `release` (`defaults-release.sh`) is always the
 
 | Axis | Profiles | Sets | Arch suffix |
 |---|---|---|---|
-| Compiler | `gcc13`, `gcc14`, `gcc15`, `clang` | `GCC-Toolchain` tag (`v13.2.0-alice1`, `v14.2.0-alice2`, `v15.3.0-bits1`), or clang with the system gcc runtime; the C++ standard (C++20, C++23 for gcc15) | `-gcc13` … `-clang` |
+| Compiler | `gcc13`, `gcc14`, `gcc15`, `gcc16`, `clang` | `GCC-Toolchain` tag (`v13.2.0-alice1`, `v14.2.0-alice2`, `v15.3.0-bits1`, `v16.1.0-bits1`), or clang with the system gcc runtime; the C++ standard (C++20, C++23 for gcc15 and gcc16) | `-gcc13` … `-clang` |
 | Build type | `opt`, `dbg` | `CMAKE_BUILD_TYPE` = `RELWITHDEBINFO` / `Debug` | `-opt` / `-dbg` |
 | Feature | `cuda` | `ENABLE_CUDA`, `CMAKE_CUDA_ARCHITECTURES` | `-cuda` |
 | Nightly stream | `dev3`, `dev4` | version pins on top of the `release` branch (dev3: ROOT, HepMC3, DD4hep from master; dev4: ROOT 6.40.00) and the nightly paths `nightlies/devN/{day}/` | none |
