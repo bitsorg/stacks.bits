@@ -75,7 +75,7 @@ The base sets no `-std`: the compiler profile owns the C++ standard, and `dbg`, 
 2. the branch of this checkout, with a trailing `-patches` stripped (`LCG_110-patches` gives `LCG_110`);
 3. `main`: build `lcg.bits` `main` and publish with no release level in the path.
 
-Prefer `--set release=…`. It is what every stacks-based community uses, and since a `--set` value also enters the package hashes, choosing the release another way builds packages that are not reused from what other groups built. The release must exist as an `lcg.bits` branch or tag: currently `main`, `LCG_110`, `LCG_110b` (LCG_110 with security upgrades of some packages) and `devel`. A project released against `LCG_110` (an Athena release, say) needs `LCG_110`. The `dev3`/`dev4` streams do not change the release; they add pins on top of it.
+Prefer `--set release=…`. It is what every stacks-based community uses, and since a `--set` value also enters the package hashes, choosing the release another way builds packages that are not reused from what other groups built. The release must exist as an `lcg.bits` branch or tag: currently the `main`, `LCG_110` and `LCG_108` branches, and the `LCG_110a`, `LCG_110b`, `LCG_110c`, `LCG_108c` and `LCG_109` tags. A project released against `LCG_110` (an Athena release, say) needs `LCG_110`. The `dev3`/`dev4` streams do not change the release; they add pins on top of it.
 
 ### CVMFS layout
 
